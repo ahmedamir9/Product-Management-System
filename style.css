@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #240046 0%, #10002b 100%);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-color: #fff;
+    --primary: #7b2cbf;
+    --primary-hover: #9d4edd;
+    --danger: #d00000;
+    --danger-hover: #9d0208;
+    --input-bg: rgba(0, 0, 0, 0.3);
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.crud {
+    width: 95%;
+    max-width: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin: auto;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.head {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.head h2 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, #e0aaff, #c77dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.head p {
+    font-size: 1rem;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+.input {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input:focus {
+    background: rgba(0, 0, 0, 0.5);
+    border-color: var(--primary);
+    transform: scale(1.01);
+    box-shadow: 0 0 10px rgba(123, 44, 191, 0.3);
+}
+
+.price {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.price input {
+    width: 20%;
+}
+
+#total {
+    background: var(--danger);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    min-width: 80px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+#total::before {
+    content: "Total: ";
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    background: var(--primary-hover);
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px rgba(123, 44, 191, 0.4);
+}
+
+#delete {
+    background: var(--danger);
+}
+
+#delete:hover {
+    background: var(--danger-hover);
+    box-shadow: 0 5px 15px rgba(208, 0, 0, 0.4);
+}
+
+.btnsearch {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btnsearch button {
+    width: 48%;
+    background: transparent;
+    border: 2px solid var(--primary);
+}
+
+.btnsearch button:hover {
+    background: var(--primary);
+}
+
+.output {
+    margin-top: 30px;
+}
+
+.searchBlock {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    text-align: center;
+    margin: 10px 0;
+    border-collapse: collapse;
+}
+
+table th {
+    text-transform: uppercase;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e0aaff;
+}
+
+table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+table tr {
+    transition: 0.3s;
+}
+
+table tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #10002b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3c096c;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a189a;
+}
+
+#deleteAll {
+    margin: 20px 0;
+}
